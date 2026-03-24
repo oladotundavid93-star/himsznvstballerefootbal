@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIMSZN vs TBALLER</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    background: #020617;
+    padding: 15px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+}
+
+.match {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.teams {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.team {
+    width: 45%;
+    background: #334155;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+button {
+    padding: 10px;
+    background: #22c55e;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.balance {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.stream {
+    margin-top: 30px;
+}
+
+iframe {
+    width: 100%;
+    height: 300px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>HIMSZN vs TBALLER LIVE</header>
+
+<div class="container">
+
+<div class="balance">
+Balance: $<span id="balance">1000</span>
+</div>
+
+<div class="match">
+    <h2>Match: HIMSZN vs TBALLER</h2>
+
+    <div class="teams">
+        <div class="team">
+            <h3>HIMSZN</h3>
+            <button onclick="bet('himszn')">Bet $100</button>
+        </div>
+
+        <div class="team">
+            <h3>TBALLER</h3>
+            <button onclick="bet('tballer')">Bet $100</button>
+        </div>
+    </div>
+
+    <p id="result"></p>
+</div>
+
+<div class="stream">
+    <h3>Live Stream</h3>
+    <!-- Replace link below with your stream -->
+    <iframe src="https://www.youtube.com/embed/live_stream?channel=YOUR_CHANNEL_ID"></iframe>
+</div>
+
+</div>
+
+<script>
+let balance = 1000;
+
+function bet(team) {
+    if (balance < 100) {
+        alert("Not enough balance!");
+        return;
+    }
+
+    balance -= 100;
+
+    // Random winner simulation
+    let winner = Math.random() > 0.5 ? "himszn" : "tballer";
+
+    if (team === winner) {
+        balance += 200;
+        document.getElementById("result").innerText = "You WON! 🎉";
+    } else {
+        document.getElementById("result").innerText = "You lost 😢";
+    }
+
+    document.getElementById("balance").innerText = balance;
+}
+</script>
+
+</body>
+</html>
